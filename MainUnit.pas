@@ -4,7 +4,7 @@ interface
 
 uses
   Winapi.Windows, System.SysUtils, System.Classes, System.IniFiles, System.Hash,
-  Vcl.Controls, Vcl.Forms, Vcl.StdCtrls, Vcl.ComCtrls, Vcl.ExtCtrls, Vcl.Edge;
+  Vcl.Controls, Vcl.Forms, Vcl.StdCtrls, Vcl.ComCtrls, Vcl.ExtCtrls, Vcl.Dialogs, Vcl.Edge;
 
 type
   TMainForm = class(TForm)
@@ -178,20 +178,20 @@ begin
 end;
 
 procedure TMainForm.GoButtonClick(Sender: TObject);
-begin if Assigned(ActiveBrowser) then ActiveBrowser.Navigate(NormalizeUrl(AddressEdit.Text)); end;
+begin if ActiveBrowser <> nil then ActiveBrowser.Navigate(NormalizeUrl(AddressEdit.Text)); end;
 procedure TMainForm.NewTabButtonClick(Sender: TObject);
 begin AddTab('https://www.google.com/'); end;
 procedure TMainForm.QuickHideButtonClick(Sender: TObject);
 begin LockBrowser; WindowState := wsMinimized; end;
 procedure TMainForm.BackButtonClick(Sender: TObject);
-begin if Assigned(ActiveBrowser) then ActiveBrowser.GoBack; end;
+begin if ActiveBrowser <> nil then ActiveBrowser.GoBack; end;
 procedure TMainForm.ForwardButtonClick(Sender: TObject);
-begin if Assigned(ActiveBrowser) then ActiveBrowser.GoForward; end;
+begin if ActiveBrowser <> nil then ActiveBrowser.GoForward; end;
 procedure TMainForm.RefreshButtonClick(Sender: TObject);
-begin if Assigned(ActiveBrowser) then ActiveBrowser.Reload; end;
+begin if ActiveBrowser <> nil then ActiveBrowser.Reload; end;
 procedure TMainForm.AddressEditKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
 begin if Key = VK_RETURN then GoButtonClick(Sender); end;
 procedure TMainForm.TabsChange(Sender: TObject);
-begin if Assigned(ActiveBrowser) then AddressEdit.Text := ActiveBrowser.LocationURL; end;
+begin if ActiveBrowser <> nil then AddressEdit.Text := ActiveBrowser.LocationURL; end;
 
 end.
