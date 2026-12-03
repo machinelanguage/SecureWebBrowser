@@ -188,7 +188,8 @@ begin if ActiveBrowser <> nil then ActiveBrowser.GoBack; end;
 procedure TMainForm.ForwardButtonClick(Sender: TObject);
 begin if ActiveBrowser <> nil then ActiveBrowser.GoForward; end;
 procedure TMainForm.RefreshButtonClick(Sender: TObject);
-begin if ActiveBrowser <> nil then ActiveBrowser.Reload; end;
+begin if ActiveBrowser <> nil then
+    ActiveBrowser.Navigate(ActiveBrowser.LocationURL); end;
 procedure TMainForm.AddressEditKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
 begin if Key = VK_RETURN then GoButtonClick(Sender); end;
 procedure TMainForm.TabsChange(Sender: TObject);
