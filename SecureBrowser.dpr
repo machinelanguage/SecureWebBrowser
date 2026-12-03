@@ -8,6 +8,7 @@ uses
 begin
   Application.Initialize;
   Application.MainFormOnTaskbar := True;
+  Application.CreateForm(TPasswordForm, PasswordForm);
   Application.CreateForm(TMainForm, MainForm);
   Application.Run;
 end.
