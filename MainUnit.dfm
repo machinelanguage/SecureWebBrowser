@@ -23,7 +23,7 @@ object MainForm: TMainForm
       Left = 69
       Top = 8
       Width = 55
-      Caption = 'İleri'
+      Caption = 'Ileri'
       OnClick = ForwardButtonClick
     end
     object RefreshButton: TButton
@@ -37,15 +37,15 @@ object MainForm: TMainForm
       Left = 191
       Top = 8
       Width = 70
-      Caption = 'Yeni sekme'
+      Caption = 'Yeni Sekme'
       OnClick = NewTabButtonClick
     end
     object QuickHideButton: TButton
       Left = 267
       Top = 8
       Width = 75
-      Caption = 'Hızlı gizle'
-      Hint = 'İçeriği kilitler ve taskbar''a küçültür'
+      Caption = 'Hizli Gizle'
+      Hint = 'Icerigi kilitler ve taskbar''a kucultur'
       ParentShowHint = False
       ShowHint = True
       OnClick = QuickHideButtonClick
